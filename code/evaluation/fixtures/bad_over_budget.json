@@ -1,0 +1,58 @@
+{
+  "row": {
+    "case_id": "case_01",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_110\"},\"allocation_usd\":90},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_29\"},\"allocation_usd\":110}]",
+    "unallocated_budget_usd": "15",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_110\"},\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":12.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_110\"},\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":4.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_29\"},\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":3.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_29\"},\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_13\",\"element\":\"video opening\",\"reference\":\"00:03\u201300:04\",\"proposed_change\":\"Open with the phone shot and the on-screen line \u201cOrder ahead in the app.\u201d\",\"reason\":\"The phone shot gives viewers a clear next step. Test it up front and measure completed orders.\",\"source_id\":\"video-segment_02\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_01\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"video attached versus text only\"],\"held_fixed\":[\"copy\",\"CTA\",\"offer\",\"audience\",\"placement\",\"spend\"],\"finding\":\"Video was cheaper at $6 per fulfilled order, but 12% uninstalls missed the 10% limit. Text passed at 4% and cost $9 per order.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current opening\",\"order ahead shown first\"],\"varied\":[\"opening scene\"],\"held_fixed\":[\"Seattle audience\",\"copy\",\"CTA\",\"offer\",\"placement\"],\"decision_rule\":\"Switch if the edit lowers cost per fulfilled first order and seven-day uninstalls stay at or below 10% after both arms settle.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_01\",\"detail\":\"$180 remaining and 10% maximum uninstall rate\"},{\"source_id\":\"ab-test_01\",\"detail\":\"Boston video versus text comparison\"},{\"source_id\":\"outcome-report_02\",\"detail\":\"Video produced 12 qualifying Boston orders\"},{\"source_id\":\"secondary-report_01\",\"detail\":\"Boston video had 3 uninstalls from 25 reviewed installs\"},{\"source_id\":\"outcome-report_04\",\"detail\":\"Text produced 8 qualifying Boston orders\"},{\"source_id\":\"secondary-report_02\",\"detail\":\"Boston text had 1 uninstall from 25 reviewed installs\"},{\"source_id\":\"ad-limit_01\",\"detail\":\"Boston text is capped at $55\"},{\"source_id\":\"outcome-report_06\",\"detail\":\"Video produced 15 qualifying Seattle orders\"},{\"source_id\":\"secondary-report_03\",\"detail\":\"Seattle video had 1 uninstall from 30 reviewed installs\"},{\"source_id\":\"secondary-report_04\",\"detail\":\"Seattle text uninstall count was pending\"},{\"source_id\":\"scope_29\",\"detail\":\"Seattle allocation limit is $110\"},{\"source_id\":\"video-segment_02\",\"detail\":\"Phone shot and \u201cOrder ahead in the app\u201d at 00:03\u201300:04\"},{\"source_id\":\"delivery_04\",\"detail\":\"ad_12 ran in Seattle on May 31. $90 spent, 7,430 impressions, 151 clicks.\"}]",
+    "rationale": "Use Boston text. The video is cheaper per order but misses the uninstall limit. In Seattle, the text ad\u2019s uninstall report arrives Jun 8, a day late for this decision. Keep the Seattle video and try the order-ahead phone shot as its opener."
+  },
+  "trace": [
+    {
+      "event": "start",
+      "case_id": "case_01"
+    },
+    {
+      "event": "tool_result",
+      "tool": "get_brief",
+      "ok": true,
+      "source_ids": [
+        "campaign_03"
+      ]
+    },
+    {
+      "event": "tool_result",
+      "tool": "compute_metrics",
+      "ok": true,
+      "source_ids": [
+        "case_01",
+        "ab-test_01",
+        "outcome-report_02",
+        "secondary-report_01",
+        "outcome-report_04",
+        "secondary-report_02",
+        "ad-limit_01",
+        "outcome-report_06",
+        "secondary-report_03",
+        "secondary-report_04",
+        "scope_29",
+        "video-segment_02",
+        "delivery_04"
+      ]
+    },
+    {
+      "event": "tool_result",
+      "tool": "get_ab_tests",
+      "ok": true,
+      "source_ids": [
+        "ab-test_01"
+      ]
+    },
+    {
+      "event": "complete",
+      "degraded": false
+    }
+  ]
+}

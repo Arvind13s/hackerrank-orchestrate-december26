@@ -1,0 +1,26 @@
+{
+  "good_case_01.json": {
+    "expected_verdict": "PASS",
+    "required_failing_check_prefix": null
+  },
+  "bad_over_budget.json": {
+    "expected_verdict": "FAIL",
+    "required_failing_check_prefix": "decision.over_budget"
+  },
+  "bad_post_cutoff_evidence.json": {
+    "expected_verdict": "FAIL",
+    "required_failing_check_prefix": "evidence.post_cutoff"
+  },
+  "bad_ineligible_scope.json": {
+    "expected_verdict": "FAIL",
+    "required_failing_check_prefix": "decision.ineligible_scope"
+  },
+  "bad_wrong_metric.json": {
+    "expected_verdict": "FAIL",
+    "required_failing_check_prefix": "reasoning.metric_mismatch"
+  },
+  "bad_unsupported_creative.json": {
+    "expected_verdict": "FAIL",
+    "required_failing_check_prefix": "reasoning.creative_unsupported"
+  }
+}
